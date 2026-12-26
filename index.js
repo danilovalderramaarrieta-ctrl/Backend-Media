@@ -1,13 +1,12 @@
-const express = require('express')
-const {getConection} =require('./db/db-conect-mongose')
-
-const cors =require('cors');
-
 require('dotenv').config();
+
+const express = require('express');
+const cors = require('cors');
+const { getConection } = require('./db/db-conect-mongose');
 
 
 const app =express();
-const port =process.env.PORT; 
+const port = process.env.PORT || 4000;
 
 //implementamos cors
 app.use(cors());
@@ -28,5 +27,5 @@ app.use('/media',require('./router/media'));
 
 
 app.listen(port,()=>{
-    console.log(`Example app listening port ${port}`)
+    console.log(`API escuchando en el puerto ${port}`)
 })
